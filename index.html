@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jubilee Academy</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: "Poppins", sans-serif;
+    }
+    body{
+        height:100vh;
+        background:#0d1b2a;
+        overflow:hidden;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        perspective:1200px;
+    }
+
+    /* LOADING WRAPPER */
+    #loader-wrapper{
+        position:absolute;
+        width:100%;
+        height:100%;
+        background:#0d1b2a;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        flex-direction:column;
+        z-index:9999;
+        transition:0.8s ease-in-out;
+    }
+
+    #loading-text{
+        color:#e0e1dd;
+        margin-top:40px;
+        font-size:22px;
+        letter-spacing:2px;
+        animation: blink 1.2s infinite;
+    }
+
+    @keyframes blink {
+        0%,100%{opacity:1;}
+        50%{opacity:0.3;}
+    }
+
+    /* 3D Cube */
+    .cube{
+        position:relative;
+        width:150px;
+        height:150px;
+        transform-style:preserve-3d;
+        animation: spin 4s linear infinite;
+    }
+
+    @keyframes spin{
+        0%{ transform: rotateX(0deg) rotateY(0deg); }
+        100%{ transform: rotateX(360deg) rotateY(360deg); }
+    }
+
+    .face{
+        position:absolute;
+        width:150px;
+        height:150px;
+        border:3px solid rgba(255,255,255,0.1);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:26px;
+        color:white;
+        letter-spacing:1px;
+        font-weight:600;
+        background:rgba(255,255,255,0.05);
+        backdrop-filter:blur(4px);
+        box-shadow:0 0 20px rgba(255,255,255,0.2);
+    }
+
+    .front  { transform: translateZ(75px); }
+    .back   { transform: rotateY(180deg) translateZ(75px); }
+    .right  { transform: rotateY(90deg) translateZ(75px); }
+    .left   { transform: rotateY(-90deg) translateZ(75px); }
+    .top    { transform: rotateX(90deg) translateZ(75px); }
+    .bottom { transform: rotateX(-90deg) translateZ(75px); }
+
+    /* MAIN PAGE (hidden initially) */
+    #main-page{
+        opacity:0;
+        visibility:hidden;
+        transition:1.2s ease-in-out;
+        text-align:center;
+        color:#fff;
+        font-size:40px;
+    }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader-wrapper">
+    <div class="cube">
+        <div class="face front">JA</div>
+        <div class="face back">2025</div>
+        <div class="face right">ACADEMY</div>
+        <div class="face left">JUBILEE</div>
+        <div class="face top">★</div>
+        <div class="face bottom">✔</div>
+    </div>
+    <div id="loading-text">Loading...</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main-page">
+    Welcome to Jubilee Academy
+</div>
+
+
+<script>
+    // Fade out loader after a delay
+    window.onload = () => {
+        setTimeout(() => {
+            document.getElementById("loader-wrapper").style.opacity = "0";
+            document.getElementById("loader-wrapper").style.pointerEvents = "none";
+
+            setTimeout(() => {
+                document.getElementById("loader-wrapper").style.display = "none";
+                let main = document.getElementById("main-page");
+                main.style.opacity = "1";
+                main.style.visibility = "visible";
+            }, 800);
+
+        }, 5500);  // 3.5 seconds loading time
+        setTimeout(()=>{
+            window.location = 'http://jubileeacademy.gt.tc/jubilee/'
+        },10000)
+    }
+</script>
+
+</body>
+</html>
